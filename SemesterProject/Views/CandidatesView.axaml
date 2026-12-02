@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="using:SemesterProject.Models"
+             xmlns:views="using:SemesterProject.Views"
+             x:Class="SemesterProject.Views.CandidatesView">
+
+    <Grid ColumnDefinitions="310,*" ColumnSpacing="12">
+
+        <!-- Left: Positions Management -->
+        <Border Grid.Column="0" Classes="box">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Positions" FontSize="15" FontWeight="Bold"/>
+
+                <ListBox x:Name="PositionsListBox"
+                         Height="230"
+                         SelectionChanged="PositionsListBox_SelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:Position">
+                            <Grid ColumnDefinitions="50,*" Margin="2">
+                                <TextBlock Grid.Column="0" Text="{Binding Id}" FontWeight="Bold"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Title}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock Text="Position Title:" FontSize="12.5" FontWeight="Bold"/>
+                <TextBox x:Name="PositionTitleBox" PlaceholderText="e.g. President"/>
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+                    <Button Grid.Column="0" Content="Add" HorizontalAlignment="Stretch" Click="AddPosition_Click"/>
+                    <Button Grid.Column="1" Content="Update" HorizontalAlignment="Stretch" Click="UpdatePosition_Click"/>
+                    <Button Grid.Column="2" Content="Remove" HorizontalAlignment="Stretch" Click="RemovePosition_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Right: Candidate Registration & List -->
+        <Border Grid.Column="1" Classes="box">
+            <StackPanel Spacing="10">
+
+                <Grid ColumnDefinitions="*,170" ColumnSpacing="8">
+                    <TextBlock Grid.Column="0"
+                               Text="Candidates"
+                               FontSize="15"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"/>
+                    <ComboBox Grid.Column="1"
+                              x:Name="PositionFilterCombo"
+                              HorizontalAlignment="Stretch"
+                              SelectionChanged="PositionFilterCombo_SelectionChanged"/>
+                </Grid>
+
+                <ListBox x:Name="CandidatesListBox"
+                         Height="210"
+                         SelectionChanged="CandidatesListBox_SelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="views:CandidateRowViewModel">
+                            <Grid ColumnDefinitions="50,*,150,130" Margin="2">
+                                <TextBlock Grid.Column="0" Text="{Binding Id}" FontWeight="Bold"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Name}"/>
+                                <TextBlock Grid.Column="2" Text="{Binding PositionTitle}"/>
+                                <TextBlock Grid.Column="3" Text="{Binding Symbol}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock Text="Candidate Form" FontSize="13" FontWeight="Bold"/>
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <TextBox Grid.Column="0" x:Name="CandidateNameBox" PlaceholderText="Candidate Name"/>
+                    <TextBox Grid.Column="1" x:Name="CandidateSymbolBox" PlaceholderText="Symbol (e.g. Book)"/>
+                    <ComboBox Grid.Column="2" x:Name="CandidatePositionCombo" HorizontalAlignment="Stretch"/>
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Add Candidate" Click="AddCandidate_Click"/>
+                    <Button Content="Update Selected" Click="UpdateCandidate_Click"/>
+                    <Button Content="Remove Selected" Click="RemoveCandidate_Click"/>
+                    <TextBlock x:Name="CandidateFeedbackText"
+                               VerticalAlignment="Center"
+                               FontSize="12"
+                               Foreground="Black"/>
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</UserControl>

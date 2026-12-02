@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SemesterProject.Views.LoginWindow"
+        Title="Election Management System - Login"
+        Width="420"
+        Height="320"
+        CanResize="False"
+        Background="White"
+        WindowStartupLocation="CenterScreen">
+
+    <StackPanel Margin="26" Spacing="12" VerticalAlignment="Center">
+
+        <TextBlock Text="Election Management System"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   Foreground="Black"
+                   HorizontalAlignment="Center"/>
+
+        <TextBlock Text="User Login"
+                   FontSize="14"
+                   Foreground="Black"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,6"/>
+
+        <Grid ColumnDefinitions="95,*"
+              RowDefinitions="Auto,Auto,Auto"
+              ColumnSpacing="10"
+              RowSpacing="10">
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Role:" VerticalAlignment="Center"/>
+            <ComboBox Grid.Row="0" Grid.Column="1"
+                      x:Name="RoleComboBox"
+                      HorizontalAlignment="Stretch"
+                      SelectedIndex="0"
+                      SelectionChanged="RoleComboBox_SelectionChanged">
+                <ComboBoxItem Content="Admin"/>
+                <ComboBoxItem Content="Polling Officer"/>
+            </ComboBox>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Username:" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="1" Grid.Column="1"
+                     x:Name="UsernameTextBox"
+                     PlaceholderText="Enter username"/>
+
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Password:" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="2" Grid.Column="1"
+                     x:Name="PasswordTextBox"
+                     PasswordChar="*"
+                     PlaceholderText="Enter password"/>
+        </Grid>
+
+        <TextBlock x:Name="ErrorTextBlock"
+                   Foreground="Black"
+                   FontWeight="Bold"
+                   FontSize="12"
+                   HorizontalAlignment="Center"
+                   IsVisible="False"/>
+
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="10"
+                    Margin="0,6,0,0">
+            <Button Content="Login" Width="95" Click="LoginButton_Click"/>
+            <Button Content="Fill Demo" Width="95" Click="DemoFillButton_Click"/>
+        </StackPanel>
+
+    </StackPanel>
+</Window>

@@ -1,0 +1,12 @@
+# Build outputs
+bin/
+obj/
+
+# Local SQLite database
+*.db
+*.db-shm
+*.db-wal
+
+# IDE / Editor folders
+.vs/
+.vscode/

@@ -1,0 +1,75 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SemesterProject.Views.ShellWindow"
+        Title="Election Management System"
+        Width="1040"
+        Height="680"
+        MinWidth="860"
+        MinHeight="560"
+        Background="White"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel LastChildFill="True">
+
+        <!-- Top Classic Title & Menu Bar -->
+        <Border DockPanel.Dock="Top"
+                Background="#EFEFEF"
+                BorderBrush="Black"
+                BorderThickness="0,0,0,1"
+                Padding="12,8">
+            <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0"
+                               x:Name="ElectionNameText"
+                               Text="Election Management System - Student Council Election 2026"
+                               FontSize="15"
+                               FontWeight="Bold"
+                               Foreground="Black"
+                               VerticalAlignment="Center"/>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <TextBlock x:Name="UserInfoText"
+                                   Text="User: admin (Admin)"
+                                   Foreground="Black"
+                                   VerticalAlignment="Center"/>
+                        <Border BorderBrush="Black" BorderThickness="1" Background="White" Padding="8,3">
+                            <TextBlock x:Name="ElectionStatusText"
+                                       Text="STATUS: OPEN"
+                                       FontSize="12"
+                                       FontWeight="Bold"
+                                       Foreground="Black"/>
+                        </Border>
+                        <Button Content="Logout" Padding="10,4" Click="LogoutButton_Click"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Plain Button Navigation Strip -->
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Button x:Name="NavDashboardButton" Classes="navActive" Content="Dashboard" Click="NavDashboard_Click"/>
+                    <Button x:Name="NavVotersButton" Classes="nav" Content="Voter Registration" Click="NavVoters_Click"/>
+                    <Button x:Name="NavCandidatesButton" Classes="nav" Content="Positions &amp; Candidates" Click="NavCandidates_Click"/>
+                    <Button x:Name="NavVotingButton" Classes="nav" Content="Voting Booth" Click="NavVoting_Click"/>
+                    <Button x:Name="NavResultsButton" Classes="nav" Content="Results &amp; Reports" Click="NavResults_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Bottom Status Bar -->
+        <Border DockPanel.Dock="Bottom"
+                Background="#EFEFEF"
+                BorderBrush="Black"
+                BorderThickness="0,1,0,0"
+                Padding="12,5">
+            <TextBlock x:Name="PageTitleText"
+                       Text="Current Screen: Dashboard"
+                       FontSize="12"
+                       Foreground="Black"/>
+        </Border>
+
+        <!-- Main Content Area -->
+        <ScrollViewer Padding="16" Background="White">
+            <ContentControl x:Name="ModuleHost"/>
+        </ScrollViewer>
+
+    </DockPanel>
+</Window>

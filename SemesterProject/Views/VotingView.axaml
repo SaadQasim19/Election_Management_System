@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SemesterProject.Views.VotingView">
+
+    <StackPanel Spacing="12">
+
+        <!-- Step 1: Voter Verification -->
+        <Border Classes="box">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Step 1: Verify Voter (Double-Voting Prevention)"
+                           FontSize="15"
+                           FontWeight="Bold"/>
+
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                    <TextBox Grid.Column="0"
+                             x:Name="LookupVoterIdBox"
+                             PlaceholderText="Enter Voter CNIC or Reg No (e.g. SP24-BCS-017)"/>
+                    <Button Grid.Column="1" Content="Verify Voter" Click="VerifyVoter_Click"/>
+                    <Button Grid.Column="2" Content="Reset" Click="ResetBooth_Click"/>
+                </Grid>
+
+                <!-- Plain B&W Verification Box -->
+                <Border x:Name="VerificationBanner"
+                        IsVisible="False"
+                        Background="#EFEFEF"
+                        BorderBrush="Black"
+                        BorderThickness="1"
+                        Padding="10">
+                    <StackPanel Spacing="3">
+                        <TextBlock x:Name="VerificationTitleText" FontWeight="Bold" FontSize="13"/>
+                        <TextBlock x:Name="VerificationDetailText" FontSize="12.5" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- Step 2: Ballot -->
+        <Border x:Name="BallotCard" Classes="box" IsEnabled="False">
+            <StackPanel Spacing="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0"
+                               Text="Step 2: Cast Ballot (Select candidate per position; DB transaction blocks duplicates)"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"/>
+                    <Button Grid.Column="1"
+                            x:Name="CastVoteButton"
+                            Content="Cast Vote"
+                            Click="CastVote_Click"/>
+                </Grid>
+
+                <StackPanel x:Name="BallotPositionsHost" Spacing="10"/>
+
+                <Border x:Name="ReceiptBanner"
+                        IsVisible="False"
+                        Background="#EFEFEF"
+                        BorderBrush="Black"
+                        BorderThickness="1"
+                        Padding="10">
+                    <TextBlock x:Name="ReceiptText"
+                               Foreground="Black"
+                               FontWeight="Bold"
+                               TextWrapping="Wrap"/>
+                </Border>
+            </StackPanel>
+        </Border>
+
+    </StackPanel>
+</UserControl>

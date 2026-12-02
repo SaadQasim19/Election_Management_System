@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SemesterProject.Views.ResultsView">
+
+    <StackPanel Spacing="12">
+
+        <!-- Top Controls -->
+        <Border Classes="box">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <StackPanel Grid.Column="0" Spacing="2">
+                    <TextBlock x:Name="ResultsHeadlineText"
+                               Text="Live Election Results"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="Black"/>
+                    <TextBlock x:Name="ResultsSubheadText"
+                               Text="Vote counts per position."
+                               FontSize="12.5"
+                               Foreground="Black"/>
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        x:Name="ToggleElectionStatusBtn"
+                        Content="Close Election &amp; Declare Winners"
+                        Click="ToggleElection_Click"/>
+
+                <Button Grid.Column="2"
+                        Content="Summary Report"
+                        Click="ReportPreview_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Position-Wise Result Boxes -->
+        <StackPanel x:Name="PositionResultsHost" Spacing="10"/>
+
+    </StackPanel>
+</UserControl>

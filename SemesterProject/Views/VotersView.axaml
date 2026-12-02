@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:SemesterProject.Views"
+             x:Class="SemesterProject.Views.VotersView">
+
+    <Grid ColumnDefinitions="*,300" ColumnSpacing="12">
+
+        <!-- Left: Search & Voters List -->
+        <Border Grid.Column="0" Classes="box">
+            <StackPanel Spacing="10">
+
+                <Grid ColumnDefinitions="*,130" ColumnSpacing="8">
+                    <TextBox Grid.Column="0"
+                             x:Name="SearchBox"
+                             PlaceholderText="Search by CNIC/Reg No or Full Name..."
+                             TextChanged="SearchBox_TextChanged"/>
+                    <ComboBox Grid.Column="1"
+                              x:Name="FilterComboBox"
+                              HorizontalAlignment="Stretch"
+                              SelectedIndex="0"
+                              SelectionChanged="FilterComboBox_SelectionChanged">
+                        <ComboBoxItem Content="All Voters"/>
+                        <ComboBoxItem Content="Eligible"/>
+                        <ComboBoxItem Content="Ineligible"/>
+                        <ComboBoxItem Content="Voted"/>
+                    </ComboBox>
+                </Grid>
+
+                <!-- Table Header -->
+                <Border Background="#EFEFEF"
+                        BorderBrush="Black"
+                        BorderThickness="1"
+                        Padding="8,6">
+                    <Grid ColumnDefinitions="50,150,*,90,110">
+                        <TextBlock Grid.Column="0" Text="Id" FontWeight="Bold" FontSize="12"/>
+                        <TextBlock Grid.Column="1" Text="CNIC / Reg No" FontWeight="Bold" FontSize="12"/>
+                        <TextBlock Grid.Column="2" Text="Full Name" FontWeight="Bold" FontSize="12"/>
+                        <TextBlock Grid.Column="3" Text="Eligible" FontWeight="Bold" FontSize="12"/>
+                        <TextBlock Grid.Column="4" Text="Voting Status" FontWeight="Bold" FontSize="12"/>
+                    </Grid>
+                </Border>
+
+                <!-- Voter Rows -->
+                <ListBox x:Name="VotersListBox"
+                         Height="380"
+                         SelectionChanged="VotersListBox_SelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="views:VoterRowViewModel">
+                            <Grid ColumnDefinitions="50,150,*,90,110" Margin="2">
+                                <TextBlock Grid.Column="0" Text="{Binding Id}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="{Binding CnicOrRegNo}" FontWeight="Bold" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="{Binding FullName}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="3" Text="{Binding EligibleText}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="4" Text="{Binding VoteStatusText}" FontWeight="Bold" VerticalAlignment="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+            </StackPanel>
+        </Border>
+
+        <!-- Right: Add / Update / Delete Form -->
+        <Border Grid.Column="1" Classes="box">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Voter Form" FontSize="15" FontWeight="Bold"/>
+
+                <TextBlock Text="CNIC / Reg No:" FontSize="12"/>
+                <TextBox x:Name="VoterIdBox" PlaceholderText="e.g. SP24-BCS-017"/>
+
+                <TextBlock Text="Full Name:" FontSize="12"/>
+                <TextBox x:Name="FullNameBox" PlaceholderText="Enter full name"/>
+
+                <CheckBox x:Name="IsEligibleCheckBox" Content="Eligible to Vote" IsChecked="True"/>
+
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="6" RowSpacing="6" Margin="0,4,0,0">
+                    <Button Grid.Row="0" Grid.Column="0" Content="Add" HorizontalAlignment="Stretch" Click="AddVoter_Click"/>
+                    <Button Grid.Row="0" Grid.Column="1" Content="Update" HorizontalAlignment="Stretch" Click="UpdateVoter_Click"/>
+                    <Button Grid.Row="1" Grid.Column="0" Content="Delete" HorizontalAlignment="Stretch" Click="DeleteVoter_Click"/>
+                    <Button Grid.Row="1" Grid.Column="1" Content="Clear" HorizontalAlignment="Stretch" Click="ClearForm_Click"/>
+                </Grid>
+
+                <Border x:Name="VoterFeedbackBorder"
+                        IsVisible="False"
+                        Background="#EFEFEF"
+                        BorderBrush="Black"
+                        BorderThickness="1"
+                        Padding="8">
+                    <TextBlock x:Name="VoterFeedbackText" FontSize="12" Foreground="Black" TextWrapping="Wrap"/>
+                </Border>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</UserControl>
